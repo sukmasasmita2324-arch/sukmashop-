@@ -1,0 +1,208 @@
+{
+  "store": {
+    "name": "Sukma Art Shop",
+    "tagline": "100% Kerajinan Tangan",
+    "address": "Jl. Raya Basangkasa No. 101X, Seminyak, Kec. Kuta, Kab. Badung, Bali 80361",
+    "phone": "+62 878-4297-1732",
+    "whatsapp": "6287842971732",
+    "email": "sukmaartshop@gmail.com",
+    "hours": [
+      "Senin - Jumat: 09.00 - 17.00 WITA",
+      "Sabtu: 09.00 - 16.00 WITA",
+      "Minggu: 09.00 - 15.00 WITA"
+    ],
+    "promoCode": "SUKMASHOP",
+    "freeShippingMin": 300000
+  },
+  "categories": [
+    "Kerajinan Rotan",
+    "Aluminium",
+    "Kerajinan Kayu Jati"
+  ],
+  "shippingMethods": [
+    { "name": "JNE", "cost": 18000 },
+    { "name": "J&T Express", "cost": 16000 },
+    { "name": "Ambil di Galeri", "cost": 0 }
+  ],
+  "paymentMethods": [
+    "QRIS",
+    "Virtual Account",
+    "Transfer BRI",
+    "Transfer BCA",
+    "COD"
+  ],
+  "infoModals": {
+    "eco": {
+      "title": "Material Ramah Lingkungan",
+      "body": "Kami menggunakan rotan alami terbarukan, aluminium daur ulang, serta kayu jati legal bersertifikat agar produk tetap berkelanjutan."
+    },
+    "quality": {
+      "title": "Kualitas Ekspor",
+      "body": "Setiap produk melewati proses kurasi dan finishing rapi sehingga awet digunakan untuk hunian, kafe, maupun villa."
+    },
+    "fairtrade": {
+      "title": "Fair Trade Bali",
+      "body": "Sukma Art Shop bekerja sama langsung dengan 40+ pengrajin lokal di Bali dengan skema harga yang adil dan transparan."
+    },
+    "shipping": {
+      "title": "Pengiriman Aman",
+      "body": "Seluruh pesanan dikemas dengan perlindungan ekstra dan gratis ongkir untuk wilayah Denpasar & Badung min. belanja Rp 300.000 dengan kode SUKMASHOP."
+    }
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "Bathroom Laundry Basket",
+      "category": "Kerajinan Rotan",
+      "price": 500000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/Bathroom Laundry Basket.jpg",
+      "desc": "Keranjang laundry rotan alami anyaman tangan yang kokoh dan rapi dipadukan dengan tutup berpegangan. Cocok untuk pakaian kotor, handuk bersih, hingga selimut—pas banget untuk rumah, kos, maupun villa."
+    },
+    {
+      "id": 2,
+      "name": "Round Rattan Crossbody Bag",
+      "category": "Kerajinan Rotan",
+      "price": 450000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/f36b20b9c6bb0caa124c35f6ba87352f.jpg",
+      "desc": "Tas rotan bulat dengan motif anyaman kerawang melingkar dan kancing pita rotan yang manis."
+    },
+    {
+      "id": 3,
+      "name": "Round Rattan Bag – Classic Woven",
+      "category": "Kerajinan Rotan",
+      "price": 350000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/tasrotan.jpg",
+      "desc": "Tas rotan bulat beranyaman penuh yang rapat dan rapi dengan pengait kancing kulit cokelat. Desainnya simpel dan klasik."
+    },
+    {
+      "id": 4,
+      "name": "Rattan Coaster",
+      "category": "Kerajinan Rotan",
+      "price": 95000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/coastr.jpg",
+      "desc": "Set tatakan gelas rotan anyaman tangan lengkap dengan wadah penyimpanan yang rapi. Tahan panas dan estetik untuk melindungi meja makan, kafe, maupun villa Anda."
+    },
+    {
+      "id": 5,
+      "name": "Woven Lidded Basket",
+      "category": "Kerajinan Rotan",
+      "price": 350000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/KENDI.jpg",
+      "desc": "Wadah penyimpanan anyaman tangan bertutup dengan motif hitam putih yang modern dan estetik. Cocok untuk menyimpan perhiasan, aksesoris, atau pernak-pernik kecil agar meja tetap rapi."
+    },
+    {
+      "id": 6,
+      "name": "Round Rattan Serving Tray Set",
+      "category": "Kerajinan Rotan",
+      "price": 550000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/tray.jpg",
+      "desc": "Set nampan rotan bulat anyaman tangan dengan pegangan samping yang kokoh. Praktis dan estetik untuk menyajikan makanan, minuman, atau dekorasi meja."
+    },
+    {
+      "id": 7,
+      "name": "Set Bokoran Aluminium Ukir Bali",
+      "category": "Aluminium",
+      "price": 300000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/box.jpg",
+      "desc": "Set bokoran aluminium bermotif ukir khas Bali, ringan, anti karat, dan elegan."
+    },
+    {
+      "id": 8,
+      "name": "Classic Aluminum Ashtray",
+      "category": "Aluminium",
+      "price": 150000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/asbak.jpg",
+      "desc": "Asbak aluminium dengan tutup motif jaring timbul untuk meja teras atau ruang tamu."
+    },
+    {
+      "id": 9,
+      "name": "Tissue Box",
+      "category": "Aluminium",
+      "price": 300000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/tisau.jpg",
+      "desc": "Kotak tisu warna perak dengan ukiran motif timbul dan kaki penyangga yang mewah. Cocok untuk mempercantik meja ruang tamu, meja makan, maupun villa."
+    },
+    {
+      "id": 10,
+      "name": "Carved Aluminum Mirror",
+      "category": "Aluminium",
+      "price": 400000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/cermin.jpg",
+      "desc": "Cermin dinding dengan bingkai aluminium berukir motif klasik yang mewah dan elegan."
+    },
+    {
+      "id": 11,
+      "name": "Silver Tin Scented Candle",
+      "category": "Aluminium",
+      "price": 115000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/LILIN.jpg",
+      "desc": "Lilin aromaterapi dalam wadah kotak logam berukir motif timbul warna perak yang elegan. Dilengkapi tutup sehingga praktis dibawa dan cocok dijadikan dekorasi maupun suvenir."
+    },
+    {
+      "id": 12,
+      "name": "Wooden Tray Set",
+      "category": "Kerajinan Kayu Jati",
+      "price": 400000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/traykayu.jpg",
+      "desc": "Nampan saji kayu jati food-grade dengan serat alami yang eksotis."
+    },
+    {
+      "id": 13,
+      "name": "Wood Spatula",
+      "category": "Kerajinan Kayu Jati",
+      "price": 50000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/spatula.jpg",
+      "desc": "Spatula kayu dengan serat yang cantik dan permukaan halus. Aman untuk wajan antilengket, tahan panas, dan bikin tampilan dapur jadi lebih estetik."
+    },
+    {
+      "id": 14,
+      "name": "Round Wooden Plate",
+      "category": "Kerajinan Kayu Jati",
+      "price": 140000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/piring.jpg",
+      "desc": "Piring saji dari kayu jati tua pilihan, kuat dan tahan lama."
+    },
+    {
+      "id": 15,
+      "name": "Wooden Spoon & Fork Set",
+      "category": "Kerajinan Kayu Jati",
+      "price": 40000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/setsendok.jpg",
+      "desc": "Set sendok dan garpu kayu alami dengan finishing cokelat tua yang halus dan estetik."
+    },
+    {
+      "id": 16,
+      "name": "Wooden Coaster",
+      "category": "Kerajinan Kayu Jati",
+      "price": 55000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/COASTERKAYU.jpg",
+      "desc": "Tatakan gelas bulat kayu jati untuk melindungi permukaan meja dari panas dan noda, cocok untuk rumah, kafe, maupun villa."
+    },
+    {
+      "id": 17,
+      "name": "Wooden Bowl",
+      "category": "Kerajinan Kayu Jati",
+      "price": 150000,
+      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/MANGKUK.jpg",
+      "desc": "Mangkuk kayu jati serbaguna untuk salad, buah, maupun dekorasi meja makan."
+    }
+  ],
+  "orders": [
+    {
+      "id": "SKS-1001",
+      "name": "Made Wirawan",
+      "phone": "081234567891",
+      "address": "Jl. Dewi Sri No. 12, Kuta, Badung",
+      "shippingMethod": "JNE",
+      "payment": "QRIS",
+      "paymentMethod": "QRIS",
+      "note": "",
+      "total": 380000,
+      "status": "Dikirim",
+      "items": [
+        { "name": "Keranjang Laundry Rotan Tutup", "qty": 1, "price": 245000 },
+        { "name": "Tray Saji Rotan Bulat", "qty": 1, "price": 135000 }
+      ]
+    }
+  ]
+}

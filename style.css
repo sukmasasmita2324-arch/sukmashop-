@@ -1,0 +1,62 @@
+/* ============================================
+   Sukma Art Shop - Custom Styles
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #fdfbf7;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d6c8b4;
+    border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #c06c4c;
+}
+
+.woven-pattern {
+    background-color: #f6f0e4;
+    background-image:
+        radial-gradient(#d8cbb8 0.75px, transparent 0.75px),
+        radial-gradient(#d8cbb8 0.75px, #f6f0e4 0.75px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.25s ease-out forwards;
+}
+
+.nav-link.active {
+    color: #a85739;
+    font-weight: 700;
+    position: relative;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #c06c4c;
+    border-radius: 99px;
+}

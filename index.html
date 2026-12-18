@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sukma Art Shop | E-Commerce Kerajinan Rotan, Aluminium &amp; Kayu Jati</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        terracotta: {
+                            50: '#fbf5f2',
+                            100: '#f6e7df',
+                            500: '#c06c4c',
+                            600: '#a85739',
+                            700: '#8d462e',
+                        },
+                        wood: {
+                            800: '#4a3525',
+                            900: '#332318',
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f6f0e4',
+                            200: '#eae0cd',
+                        },
+                        sage: {
+                            50: '#f3f6f3',
+                            100: '#e2eae2',
+                            600: '#5d735e',
+                            700: '#485b49',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+    class="bg-cream-50 text-wood-900 font-sans antialiased selection:bg-terracotta-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <button onclick="switchRole('customer'); showPage('beranda');"
+                    class="flex items-center gap-3 group text-left">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-terracotta-500 flex items-center justify-center text-white shadow-sm group-hover:bg-terracotta-600 transition">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 11h14l-1.5 9h-11L5 11z" />
+                            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                            <path d="M6.5 15h11" />
+                            <path d="M12 11v9" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span
+                            class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-wood-900 block leading-none">Sukma
+                            Art
+                            Shop</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-terracotta-600 font-semibold">Kerajinan
+                            Rotan, Aluminium &amp; Jati</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation (SPA Tabs - Customer Mode) -->
+                <nav id="customer-nav" class="hidden lg:flex items-center gap-6 text-sm font-medium text-wood-800">
+                    <button onclick="showPage('beranda')" data-page="beranda"
+                        class="nav-link active hover:text-terracotta-600 transition">Beranda</button>
+                    <button onclick="showPage('katalog')" data-page="katalog"
+                        class="nav-link hover:text-terracotta-600 transition">Katalog</button>
+                    <button onclick="showPage('tentang')" data-page="tentang"
+                        class="nav-link hover:text-terracotta-600 transition">Tentang Kami</button>
+                    <button onclick="showPage('kontak')" data-page="kontak"
+                        class="nav-link hover:text-terracotta-600 transition">Kontak</button>
+                    <button onclick="showPage('checkout')" data-page="checkout"
+                        class="nav-link hover:text-terracotta-600 transition">Checkout</button>
+                </nav>
+
+                <!-- Right Actions: Role Switcher + Cart Tab -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Switch Role Toggle -->
+                    <div
+                        class="flex items-center bg-cream-200/80 p-1 rounded-full border border-cream-200 shadow-inner">
+                        <button id="btn-role-customer" onclick="switchRole('customer')"
+                            class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition bg-wood-900 text-white shadow-sm flex items-center gap-1.5">
+                            <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Customer</span>
+                        </button>
+                        <button id="btn-role-owner" onclick="switchRole('owner')"
+                            class="relative px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition text-wood-800 hover:text-wood-900 flex items-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Admin</span>
+                            <span id="owner-nav-badge"
+                                class="hidden absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Cart Button (Opens Dedicated Cart Page) -->
+                    <button id="header-cart-btn" onclick="showPage('keranjang')"
+                        class="relative flex items-center gap-2 bg-cream-100 hover:bg-cream-200 border border-cream-200 text-wood-900 px-3 sm:px-3.5 py-2.5 rounded-full transition shadow-sm"
+                        aria-label="Buka Halaman Keranjang">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-terracotta-600"></i>
+                        <span class="hidden xl:inline text-sm font-semibold">Keranjang</span>
+                        <span id="cart-badge"
+                            class="bg-terracotta-500 text-white text-[11px] font-bold min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+                        class="lg:hidden p-2.5 rounded-xl border border-cream-200 bg-white text-wood-900 hover:bg-cream-100 transition"
+                        aria-label="Menu Navigasi">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu"
+            class="hidden lg:hidden border-t border-cream-200 bg-cream-50 px-4 py-4 space-y-1.5 shadow-lg">
+            <button onclick="showPage('beranda'); toggleMobileMenu();"
+                class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-cream-100 font-medium">Beranda</button>
+            <button onclick="showPage('katalog'); toggleMobileMenu();"
+                class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-cream-100 font-medium">Katalog Produk</button>
+            <button onclick="showPage('tentang'); toggleMobileMenu();"
+                class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-cream-100 font-medium">Tentang Kami</button>
+            <button onclick="showPage('kontak'); toggleMobileMenu();"
+                class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-cream-100 font-medium">Kontak Kami</button>
+            <button onclick="showPage('keranjang'); toggleMobileMenu();"
+                class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-cream-100 font-medium">Keranjang
+                Belanja</button>
+            <button onclick="showPage('checkout'); toggleMobileMenu();"
+                class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-cream-100 font-medium">Checkout &amp;
+                Pembayaran</button>
+        </div>
+    </header>
+
+    <!-- ======================== MODE CUSTOMER (SPA PAGES) ======================== -->
+    <main id="customer-view" class="flex-1">
+
+        <!-- PAGE 1: BERANDA -->
+        <section id="page-beranda" class="page-view animate-fade-in">
+            <!-- Hero -->
+            <div class="relative overflow-hidden woven-pattern border-b border-cream-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+                    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <div class="lg:col-span-6 space-y-6">
+                            <div
+                                class="inline-flex items-center gap-2 bg-sage-100 text-sage-700 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide">
+                                <span class="w-2 h-2 rounded-full bg-sage-600"></span>
+                                Sukma Art Shop • 100% Kerajinan Tangan
+                            </div>
+                            <h1
+                                class="font-serif text-4xl sm:text-5xl lg:text-[52px] font-bold text-wood-900 leading-[1.12]">
+                                Pesona <span class="text-terracotta-600 italic">Rotan, Aluminium &amp; Kayu Jati</span>
+                                untuk Rumah Anda
+                            </h1>
+                            <p class="text-wood-800/80 text-base sm:text-lg leading-relaxed max-w-xl">
+                                <strong>Sukma Art Shop</strong> Sukma Art Shop menghadirkan koleksi kerajinan tangan
+                                pilihan berkualitas tinggi: kerajinan rotan, seni aluminium,dan kayu jati pilihan dari
+                                para pengrajin serta jaringan supplier terpercaya di Bali dan Lombok. Setiap produk
+                                dirancang fungsional, tahan lama, dan membawa kehangatan sentuhan tangan lokal ke dalam
+                                hunian maupun bisnis hospitality anda.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                                <button onclick="showPage('katalog')"
+                                    class="inline-flex items-center gap-2 bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold px-6 py-3.5 rounded-full shadow-md hover:shadow-lg transition">
+                                    Jelajahi Katalog
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="showPage('tentang')"
+                                    class="inline-flex items-center gap-2 bg-white hover:bg-cream-100 text-wood-900 border border-cream-200 font-semibold px-6 py-3.5 rounded-full transition">
+                                    Tentang Kami
+                                </button>
+                            </div>
+                            <!-- Quick Clickable Stats -->
+                            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cream-200/80 max-w-md">
+                                <button onclick="showPage('katalog')" class="text-left hover:opacity-75 transition">
+                                    <p id="hero-stat-products" class="font-serif text-2xl font-bold text-wood-900">
+                                    </p>
+                                    <p class="text-xs text-wood-800/70">Produk Pilihan</p>
+                                    <p class="text-xs text-wood-800/70 mt-1">Karya seni pilihan terbaik untuk rumah,
+                                        kafe, dan villa.</p>
+                                </button>
+                                <button onclick="showPage('tentang')" class="text-left hover:opacity-75 transition">
+                                    <p class="font-serif text-2xl font-bold text-wood-900">40+</p>
+                                    <p class="text-xs text-wood-800/70">Pengrajin Mitra</p>
+                                </button>
+                                <button onclick="showPage('katalog')" class="text-left hover:opacity-75 transition">
+                                    <p class="font-serif text-2xl font-bold text-terracotta-600">3</p>
+                                    <p class="text-xs text-wood-800/70">Kategori Utama</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hero Collage (Clickable) -->
+                        <div class="lg:col-span-6">
+                            <div
+                                class="rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[4/3] bg-cream-200">
+                                <img src="c:\Users\Hype AMD\Downloads\kerajinan.jpeg"
+                                    alt="Kerajinan rotan, tray kayu jati, dan bokoran aluminium Sukma Art Shop"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/800x600/e5d5c0/4a3525?text=Rotan+%2B+Kayu+Jati+%2B+Aluminium'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keunggulan Interaktif -->
+            <div class="py-10 bg-white border-b border-cream-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                        <button onclick="openInfoModal('quality')"
+                            class="text-left flex items-start gap-3.5 p-3.5 rounded-2xl hover:bg-cream-50 border border-transparent hover:border-cream-200 transition">
+                            <div class="p-2.5 rounded-xl bg-terracotta-50 text-terracotta-600 shrink-0"><i
+                                    data-lucide="sparkles" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="font-semibold text-sm text-wood-900">Kualitas Ekspor</h3>
+                                <p class="text-xs text-wood-800/70 mt-0.5">Finishing rapi &amp; tahan lama</p>
+                            </div>
+                        </button>
+                        <button onclick="openInfoModal('fairtrade')"
+                            class="text-left flex items-start gap-3.5 p-3.5 rounded-2xl hover:bg-cream-50 border border-transparent hover:border-cream-200 transition">
+                            <div class="p-2.5 rounded-xl bg-sage-50 text-sage-700 shrink-0"><i data-lucide="hand-heart"
+                                    class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="font-semibold text-sm text-wood-900">Fair Trade Bali</h3>
+                                <p class="text-xs text-wood-800/70 mt-0.5">Memberdayakan pengrajin lokal</p>
+                            </div>
+                        </button>
+                        <button onclick="openInfoModal('shipping')"
+                            class="text-left flex items-start gap-3.5 p-3.5 rounded-2xl hover:bg-cream-50 border border-transparent hover:border-cream-200 transition">
+                            <div class="p-2.5 rounded-xl bg-cream-100 text-wood-800 shrink-0"><i data-lucide="truck"
+                                    class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="font-semibold text-sm text-wood-900">Pengiriman Aman</h3>
+                                <p class="text-xs text-wood-800/70 mt-0.5">Packing aman ke seluruh RI</p>
+                            </div>
+                        </button>
+                        <button onclick="showPage('checkout')"
+                            class="text-left flex items-start gap-3.5 p-3.5 rounded-2xl hover:bg-cream-50 border border-transparent hover:border-cream-200 transition">
+                            <div class="p-2.5 rounded-xl bg-terracotta-50 text-terracotta-600 shrink-0"><i
+                                    data-lucide="credit-card" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="font-semibold text-sm text-wood-900">Metode Pembayaran</h3>
+                                <p class="text-xs text-wood-800/70 mt-0.5">QRIS, VA, BRI, BCA &amp; COD</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Kategori Utama Interaktif (Klik langsung ke Katalog terfilter) -->
+            <div class="py-12 bg-cream-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Pilih
+                                Kategori</span>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-wood-900 mt-1">Koleksi Utama Sukma
+                                Art
+                                Shop</h2>
+                        </div>
+                        <button onclick="showPage('katalog')"
+                            class="text-xs font-bold text-terracotta-600 hover:underline text-left sm:text-right">Lihat
+                            Semua Produk →</button>
+                    </div>
+                    <div class="grid sm:grid-cols-3 gap-4 sm:gap-6">
+                        <button onclick="jumpToCategory('Kerajinan Rotan')"
+                            class="group relative rounded-3xl overflow-hidden h-52 text-left shadow-sm hover:shadow-xl transition">
+                            <img src="c:\Users\Hype AMD\Pictures\Saved Pictures\rotan.jpg" alt="Kerajinan Rotan"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                onerror="this.src='https://placehold.co/700x400/e5d5c0/4a3525?text=Kerajinan+Rotan'">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-wood-900/90 via-wood-900/35 to-transparent p-5 flex flex-col justify-end">
+                                <span class="text-[11px] font-bold text-terracotta-100 uppercase tracking-wider">
+                                    Koleksi Produk Rotan</span>
+                                <h3 class="font-serif text-2xl font-bold text-white">Kerajinan Rotan</h3>
+                                <p class="text-xs text-cream-200 mt-1">Bathroom Laundry Basket, Round Rattan Crossbody
+                                    Bag, Round Rattan Bag – Classic Woven, Rattan Coaster, Woven Lidded Basket, Round
+                                    Rattan Serving Tray Set,
+                                </p>
+                            </div>
+                        </button>
+                        <button onclick="jumpToCategory('Aluminium')"
+                            class="group relative rounded-3xl overflow-hidden h-52 text-left shadow-sm hover:shadow-xl transition">
+                            <img src="c:\Users\Hype AMD\Pictures\Saved Pictures\4845bf7e-6630-480e-8547-147e01553420.webp"
+                                alt="Aluminium"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                onerror="this.src='https://placehold.co/700x400/d8d8d8/332318?text=Aluminium'">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-wood-900/90 via-wood-900/35 to-transparent p-5 flex flex-col justify-end">
+                                <span class="text-[11px] font-bold text-terracotta-100 uppercase tracking-wider">Koleksi
+                                    Produk Aluminium</span>
+                                <h3 class="font-serif text-2xl font-bold text-white">Aluminium</h3>
+                                <p class="text-xs text-cream-200 mt-1">Set Bokoran Aluminium Ukir Bali, Classic Aluminum
+                                    Ashtray, Tissue Box, Carved Aluminum Mirror, Silver Tin Scented Candle
+                                </p>
+                            </div>
+                        </button>
+                        <button onclick="jumpToCategory('Kerajinan Kayu Jati')"
+                            class="group relative rounded-3xl overflow-hidden h-52 text-left shadow-sm hover:shadow-xl transition">
+                            <img src="c:\Users\Hype AMD\Pictures\Saved Pictures\420a363bd9a0fc2efa93ea4550c7b32b.jpg"
+                                alt="Kerajinan Kayu Jati"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                onerror="this.src='https://placehold.co/700x400/b08968/ffffff?text=Kayu+Jati'">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-wood-900/90 via-wood-900/35 to-transparent p-5 flex flex-col justify-end">
+                                <span class="text-[11px] font-bold text-terracotta-100 uppercase tracking-wider">Koleksi
+                                    Produk Kayu Jati</span>
+                                <h3 class="font-serif text-2xl font-bold text-white">Kerajinan Kayu Jati</h3>
+                                <p class="text-xs text-cream-200 mt-1">Wooden Tray Set, Wood Spatula, Round Wooden
+                                    Plate, Wooden Spoon & Fork Set, Wooden Coaster, Wooden Bowl</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: KATALOG PRODUK (16 Produk dalam 3 Kategori) -->
+        <section id="page-katalog" class="page-view hidden animate-fade-in py-10 sm:py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Koleksi
+                        Lengkap</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood-900 mt-2">Katalog Produk Sukma Art
+                        Shop
+                    </h2>
+                    <p class="text-wood-800/75 text-sm sm:text-base mt-2">
+                        Produk Kerajinan unggulan terbagi dalam 3 kategori: Kerajinan Rotan, Aluminium, dan Kerajinan
+                        Kayu Jati.
+                    </p>
+                </div>
+
+                <!-- Search & Filter Bar -->
+                <div
+                    class="bg-white p-4 rounded-2xl shadow-sm border border-cream-200 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-2" id="category-filters">
+                        <button onclick="filterCategory('all')" data-cat="all"
+                            class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-wood-900 text-white">
+                            Semua
+                        </button>
+                        <button onclick="filterCategory('Kerajinan Rotan')" data-cat="Kerajinan Rotan"
+                            class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-cream-100 text-wood-800 hover:bg-cream-200">
+                            Kerajinan Rotan
+                        </button>
+                        <button onclick="filterCategory('Aluminium')" data-cat="Aluminium"
+                            class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-cream-100 text-wood-800 hover:bg-cream-200">
+                            Aluminium
+                        </button>
+                        <button onclick="filterCategory('Kerajinan Kayu Jati')" data-cat="Kerajinan Kayu Jati"
+                            class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-cream-100 text-wood-800 hover:bg-cream-200">
+                            Kerajinan Kayu Jati
+                        </button>
+                    </div>
+
+                    <div class="relative w-full lg:w-72">
+                        <i data-lucide="search"
+                            class="w-4 h-4 text-wood-800/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-input" oninput="renderProducts()"
+                            placeholder="Cari rotan, bokoran, piring jati..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40 focus:border-terracotta-500 transition">
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-cream-200">
+                    <i data-lucide="search-x" class="w-12 h-12 text-terracotta-500/60 mx-auto mb-3"></i>
+                    <h3 class="font-serif text-xl font-bold text-wood-900">Produk tidak ditemukan</h3>
+                    <p class="text-sm text-wood-800/70 mt-1">Coba kata kunci lain atau pilih kategori "Semua".</p>
+                    <button onclick="resetFilters()"
+                        class="mt-4 px-5 py-2.5 rounded-full bg-terracotta-500 text-white text-sm font-semibold hover:bg-terracotta-600 transition">
+                        Reset Pencarian
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: TENTANG KAMI (ABOUT US + VISI MISI) -->
+        <section id="page-tentang" class="page-view hidden animate-fade-in py-12 sm:py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <div class="lg:col-span-5">
+                        <div class="relative">
+                            <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-cream-100 aspect-[4/5]">
+                                <img src="c:\Users\Hype AMD\Pictures\Saved Pictures\tentang kami.webp"
+                                    alt="Kerajinan tangan pengrajin lokal Bali" class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/600x750/e5d5c0/4a3525?text=Tentang+Sukma+Shop'">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Tentang
+                                Kami</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood-900 mt-2">
+                                Merawat Warisan Kriya Nusantara untuk Ruang Modern
+                            </h2>
+                            <p class="text-wood-800/80 text-sm sm:text-base leading-relaxed mt-3">
+                                <strong>Sukma Art Shop</strong> menghadirkan koleksi kerajinan tangan pilihan
+                                berkualitas tinggi: kerajinan rotan, seni aluminium,dan kayu jati pilihan dari para
+                                pengrajin serta jaringan supplier terpercaya di Bali dan Lombok. Setiap produk dirancang
+                                fungsional, tahan lama, dan membawa kehangatan sentuhan tangan lokal ke dalam hunian
+                                maupun bisnis hospitality anda.
+                            </p>
+                        </div>
+
+                        <!-- Visi & Misi -->
+                        <div class="grid sm:grid-cols-2 gap-4 pt-1">
+                            <div class="rounded-2xl bg-cream-50 border border-cream-200 p-5 space-y-2 shadow-sm">
+                                <div
+                                    class="inline-flex items-center gap-2 text-terracotta-600 font-bold text-xs uppercase tracking-wider">
+                                    <i data-lucide="compass" class="w-4 h-4"></i>
+                                    Visi
+                                </div>
+                                <h3 class="font-serif text-lg font-bold text-wood-900">Kriya Lokal Berdaya Saing Global
+                                </h3>
+                                <p class="text-xs sm:text-sm text-wood-800/80 leading-relaxed">
+                                    Menjadi rujukan e-commerce kerajinan rotan, aluminium, dan kayu jati asli yang
+                                    menyatukan estetika tradisional dengan kebutuhan hunian dan hospitality modern.
+                                </p>
+                            </div>
+
+                            <div class="rounded-2xl bg-sage-50/70 border border-sage-100 p-5 space-y-2 shadow-sm">
+                                <div
+                                    class="inline-flex items-center gap-2 text-sage-700 font-bold text-xs uppercase tracking-wider">
+                                    <i data-lucide="target" class="w-4 h-4"></i>
+                                    Misi
+                                </div>
+                                <ul
+                                    class="text-xs sm:text-sm text-wood-800/85 space-y-1.5 leading-relaxed list-disc pl-4">
+                                    <li>Menjaga standar kualitas finishing, keaslian, dan ketahanan material di seluruh
+                                        lini produk.</li>
+                                    <li>Mendukung kesejahteraan pengrajin mitra melalui prinsip perdagangan yang adil.
+                                    </li>
+                                    <li>Memanfaatkan bahan baku berkelanjutan dan memastikan kemasan yang aman hingga ke
+                                        tangan pembeli di dalam maupun luar negeri.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="showPage('katalog')"
+                                class="inline-flex items-center gap-2 bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold px-5 py-3 rounded-full text-sm transition">
+                                Lihat Katalog Produk
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="showPage('kontak')"
+                                class="inline-flex items-center gap-2 bg-cream-100 hover:bg-cream-200 text-wood-900 font-semibold px-5 py-3 rounded-full text-sm transition">
+                                Hubungi Kami
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: LACAK KURIR -->
+        <section id="page-lacak" class="page-view hidden animate-fade-in py-12 sm:py-16">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Pelacakan
+                        Pesanan</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood-900 mt-2">Lacak Kurir Sukma Art Shop
+                    </h2>
+                    <p class="text-wood-800/75 text-sm sm:text-base mt-2">
+                        Masukkan nomor pesanan Anda (contoh: <strong class="text-terracotta-600">SKS-1001</strong>)
+                        untuk melihat status pengiriman terbaru.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-sm space-y-6">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i data-lucide="package-search"
+                                class="w-4 h-4 text-wood-800/50 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="track-input" placeholder="Masukkan kode pesanan (misal: SKS-1001)"
+                                class="w-full pl-11 pr-4 py-3 rounded-full bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40">
+                        </div>
+                        <button onclick="trackOrder()"
+                            class="px-6 py-3 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm transition shrink-0">
+                            Lacak Sekarang
+                        </button>
+                    </div>
+
+                    <div id="track-result" class="hidden pt-4 border-t border-cream-200">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: KONTAK KAMI -->
+        <section id="page-kontak" class="page-view hidden animate-fade-in py-12 sm:py-16 bg-cream-50">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Terpusat -->
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-terracotta-600">HUBUNGI
+                        KAMI</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-wood-900 mt-2 leading-tight">
+                        Kunjungi Galeri atau Hubungi Tim Kami
+                    </h2>
+                    <p class="text-wood-800/75 text-sm sm:text-base mt-3 leading-relaxed">
+                        Punya pertanyaan seputar pesanan grosir, custom produk, atau pengiriman luar Bali? Tim Sukma Art
+                        Shop siap membantu Anda.
+                    </p>
+                </div>
+
+                <!-- Grid 2x2 Kartu Kontak -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                    <!-- 1. Alamat Toko & Galeri Seminyak -->
+                    <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm flex items-start gap-4">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-terracotta-50 border border-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-serif text-lg font-bold text-wood-900">Alamat Toko &amp; Galeri Seminyak
+                            </h3>
+                            <p class="text-sm text-wood-800/80 leading-relaxed">
+                                Jl. Raya Basangkasa No. 101X, Seminyak, Kec. Kuta, Kab. Badung, Bali 80361
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Telepon / WhatsApp Toko -->
+                    <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm flex items-start gap-4">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-sage-50 border border-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-2.5 flex-1">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-wood-900">Telepon / WhatsApp Toko</h3>
+                                <p class="text-sm font-semibold text-wood-900 mt-0.5">+62 878-4297-1732</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <a href="https://wa.me/6287842971732" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-700 hover:bg-sage-600 text-white text-xs font-semibold transition shadow-sm">
+                                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                    Chat WhatsApp
+                                </a>
+                                <a href="tel:+6287842971732"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-wood-900 hover:bg-wood-800 text-white text-xs font-semibold transition shadow-sm">
+                                    <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                                    Telepon Toko
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Email Resmi -->
+                    <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm flex items-start gap-4">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-terracotta-50 border border-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-serif text-lg font-bold text-wood-900">Email Resmi</h3>
+                            <a href="mailto:sukmaartshop@gmail.com"
+                                class="text-sm text-wood-800/85 hover:text-terracotta-600 transition">
+                                sukmaartshop@gmail.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 4. Jam Operasional -->
+                    <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm flex items-start gap-4">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-terracotta-50 border border-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-1 text-sm text-wood-800/85">
+                            <h3 class="font-serif text-lg font-bold text-wood-900">Jam Operasional</h3>
+                            <p>Senin - Jumat: 09.00 - 17.00 WITA</p>
+                            <p>Sabtu: 09.00 - 16.00 WITA</p>
+                            <p>Minggu: 09.00 - 15.00 WITA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Peta Lokasi Toko Sukma Shop -->
+                <div class="bg-white rounded-3xl border border-cream-200 shadow-sm overflow-hidden">
+                    <div
+                        class="px-6 py-4 border-b border-cream-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-cream-100 border border-cream-200 text-terracotta-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="map" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-wood-900 leading-tight">Peta Lokasi Toko
+                                    Sukma Art Shop</h3>
+                                <p class="text-xs text-wood-800/70">Jl. Raya Basangkasa No. 101X, Seminyak, Bali</p>
+                            </div>
+                        </div>
+                        <a href="https://maps.google.com/?q=Jl.+Raya+Basangkasa+No.+101X,+Seminyak,+Kuta,+Badung,+Bali"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-terracotta-600 hover:text-terracotta-700 transition">
+                            Buka di Google Maps
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <div class="relative h-72 sm:h-80 w-full bg-cream-100">
+                        <iframe title="Peta Lokasi Sukma Art Shop Seminyak"
+                            src="https://maps.google.com/maps?q=Jl.%20Raya%20Basangkasa%20No.%20101X%2C%20Seminyak%2C%20Kuta%2C%20Badung%2C%20Bali&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                            class="w-full h-full border-0" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+                        <!-- Overlay Info Card Kiri Bawah -->
+                        <div
+                            class="hidden sm:block absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-cream-200 max-w-xs">
+                            <p class="font-bold text-sm text-wood-900">Jl. Raya Basangkasa No.101</p>
+                            <p class="text-xs text-wood-800/75 mt-0.5 leading-relaxed">
+                                Jl. Raya Basangkasa No.101, Seminyak, Kec. Kuta, Kabupaten Badung, Bali
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 6: KERANJANG BELANJA -->
+        <section id="page-keranjang" class="page-view hidden animate-fade-in py-12 sm:py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Belanja
+                            Anda</span>
+                        <h2 class="font-serif text-3xl font-bold text-wood-900 mt-1">Keranjang Belanja</h2>
+                    </div>
+                    <button onclick="showPage('katalog')"
+                        class="text-xs sm:text-sm font-semibold text-terracotta-600 hover:underline">
+                        ← Tambah Produk
+                    </button>
+                </div>
+
+                <div id="cart-content" class="grid lg:grid-cols-12 gap-6">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 7: CHECKOUT & PEMBAYARAN -->
+        <section id="page-checkout" class="page-view hidden animate-fade-in py-12 sm:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Langkah
+                        Terakhir</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood-900 mt-1">Checkout &amp; Pembayaran
+                    </h2>
+                </div>
+
+                <form onsubmit="submitCheckout(event)" class="grid lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Data Penerima -->
+                        <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm space-y-4">
+                            <h3 class="font-serif text-xl font-bold text-wood-900 flex items-center gap-2">
+                                <i data-lucide="user-check" class="w-5 h-5 text-terracotta-600"></i>
+                                Data Penerima
+                            </h3>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-wood-800 mb-1">Nama Lengkap *</label>
+                                    <input type="text" id="cust-name" required placeholder="Nama penerima"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-wood-800 mb-1">Nomor WhatsApp *</label>
+                                    <input type="tel" id="cust-phone" required placeholder="0812xxxxxxxx"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-wood-800 mb-1">Email <span
+                                        class="text-wood-800/50 font-normal">(Opsional)</span></label>
+                                <input type="text" id="cust-email" placeholder="nama@email.com"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-wood-800 mb-1">Alamat Lengkap Pengiriman
+                                    *</label>
+                                <textarea id="cust-address" required rows="3"
+                                    placeholder="Jalan, nomor rumah, desa/kelurahan, kecamatan, kota/kabupaten"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-wood-800 mb-1">Pesan untuk Penjual <span
+                                        class="text-wood-800/50 font-normal">(Opsional)</span></label>
+                                <textarea id="cust-note" rows="2"
+                                    placeholder="Catatan warna, request packing hadiah, atau instruksi khusus..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Metode Pengiriman -->
+                        <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm space-y-4">
+                            <h3 class="font-serif text-xl font-bold text-wood-900 flex items-center gap-2">
+                                <i data-lucide="truck" class="w-5 h-5 text-terracotta-600"></i>
+                                Pilih Metode Pengiriman
+                            </h3>
+                            <div class="grid sm:grid-cols-3 gap-3" id="shipping-methods">
+                                <label
+                                    class="flex items-start gap-3 p-3.5 rounded-2xl border border-cream-200 bg-cream-50 cursor-pointer hover:border-terracotta-500 transition">
+                                    <input type="radio" name="shipping" value="JNE" checked
+                                        onchange="renderCheckoutSummary()" class="accent-terracotta-500 mt-1">
+                                    <div>
+                                        <p class="text-sm font-bold text-wood-900">JNE</p>
+                                        <p class="text-[11px] text-wood-800/70">Reguler • Rp 18.000</p>
+                                    </div>
+                                </label>
+                                <label
+                                    class="flex items-start gap-3 p-3.5 rounded-2xl border border-cream-200 bg-cream-50 cursor-pointer hover:border-terracotta-500 transition">
+                                    <input type="radio" name="shipping" value="J&T Express"
+                                        onchange="renderCheckoutSummary()" class="accent-terracotta-500 mt-1">
+                                    <div>
+                                        <p class="text-sm font-bold text-wood-900">J&amp;T Express</p>
+                                        <p class="text-[11px] text-wood-800/70">Reguler • Rp 16.000</p>
+                                    </div>
+                                </label>
+                                <label
+                                    class="flex items-start gap-3 p-3.5 rounded-2xl border border-cream-200 bg-cream-50 cursor-pointer hover:border-terracotta-500 transition">
+                                    <input type="radio" name="shipping" value="Ambil di Galeri"
+                                        onchange="renderCheckoutSummary()" class="accent-terracotta-500 mt-1">
+                                    <div>
+                                        <p class="text-sm font-bold text-wood-900">Ambil di Galeri</p>
+                                        <p class="text-[11px] text-wood-800/70">Seminyak • Gratis</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Metode Pembayaran -->
+                        <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm space-y-4">
+                            <h3 class="font-serif text-xl font-bold text-wood-900 flex items-center gap-2">
+                                <i data-lucide="wallet" class="w-5 h-5 text-terracotta-600"></i>
+                                Pilih Metode Pembayaran (5 Opsi)
+                            </h3>
+                            <div class="grid sm:grid-cols-2 gap-3" id="payment-methods">
+                                <label
+                                    class="flex items-center gap-3 p-3.5 rounded-2xl border border-cream-200 bg-cream-50 cursor-pointer hover:border-terracotta-500 transition">
+                                    <input type="radio" name="payment" value="QRIS" checked
+                                        onchange="renderPaymentDetail()" class="accent-terracotta-500">
+                                    <div>
+                                        <p class="text-sm font-bold text-wood-900">QRIS</p>
+                                        <p class="text-[11px] text-wood-800/70">GoPay, OVO, Dana, ShopeePay</p>
+                                    </div>
+                                </label>
+                                <label
+                                    class="flex items-center gap-3 p-3.5 rounded-2xl border border-cream-200 bg-cream-50 cursor-pointer hover:border-terracotta-500 transition">
+                                    <input type="radio" name="payment" value="Virtual Account"
+                                        onchange="renderPaymentDetail()" class="accent-terracotta-500">
+                                    <div>
+                                        <p class="text-sm font-bold text-wood-900">Virtual Account</p>
+                                        <p class="text-[11px] text-wood-800/70">Verifikasi otomatis 24 jam</p>
+                                    </div>
+                                </label>
+                                <label
+                                    class="flex items-center gap-3 p-3.5 rounded-2xl border border-cream-200 bg-cream-50 cursor-pointer hover:border-terracotta-500 transition">
+                                    <input type="radio" name="payment" value="Transfer BRI"
+                                        onchange="renderPaymentDetail()" class="accent-terracotta-500">
+                                    <div>
+                                        <p class="text-sm font-bold text-wood-900">Transfer BRI</p>
+                                        <p class="text-[11px] text-wood-800/70">No. Rek: 0017 0100 1234 567</p>
+                                    </div>
+                                </label>
+                                <label
+                                    class="flex items-center gap-3 p-3.5 rounded-2xl border border-cream-200 bg-cream-50 cursor-pointer hover:border-terracotta-500 transition">
+                                    <input type="radio" name="payment" value="Transfer BCA"
+                                        onchange="renderPaymentDetail()" class="accent-terracotta-500">
+                                    <div>
+                                        <p class="text-sm font-bold text-wood-900">Transfer BCA</p>
+                                        <p class="text-[11px] text-wood-800/70">No. Rek: 7680 1234 5678</p>
+                                    </div>
+                                </label>
+                                <label
+                                    class="flex items-center gap-3 p-3.5 rounded-2xl border border-cream-200 bg-cream-50 cursor-pointer hover:border-terracotta-500 transition sm:col-span-2">
+                                    <input type="radio" name="payment" value="COD" onchange="renderPaymentDetail()"
+                                        class="accent-terracotta-500">
+                                    <div>
+                                        <p class="text-sm font-bold text-wood-900">COD (Bayar di Tempat)</p>
+                                        <p class="text-[11px] text-wood-800/70">Khusus wilayah Denpasar, Badung &amp;
+                                            Gianyar</p>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Panel Detail Pembayaran Interaktif -->
+                            <div id="payment-detail-panel"
+                                class="rounded-2xl bg-cream-50 border border-cream-200 p-5 animate-fade-in">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Pesanan -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm space-y-4 sticky top-28">
+                            <h3 class="font-serif text-xl font-bold text-wood-900">Ringkasan Pesanan</h3>
+                            <div id="checkout-summary" class="space-y-3 text-sm">
+                                <!-- Rendered dynamically -->
+                            </div>
+                            <button type="submit"
+                                class="w-full py-3.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm shadow-md hover:shadow-lg transition">
+                                Buat Pesanan Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================== MODE ADMIN (DASHBOARD) ======================== -->
+    <main id="owner-view" class="hidden flex-1 py-8 sm:py-10 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <!-- Top Header Card -->
+            <div
+                class="bg-white rounded-3xl p-6 sm:p-7 border border-cream-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream-100 border border-cream-200 text-[11px] font-semibold text-terracotta-700">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-terracotta-600"></i>
+                        Dashboard Admin &bull; Mode Admin
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-wood-900 mt-2">Panel Manajemen Sukma Art
+                        Shop</h1>
+                    <p class="text-xs sm:text-sm text-wood-800/70 mt-1">
+                        Kelola profil, pendapatan, pesanan masuk, dan stok katalog produk secara terpisah.
+                    </p>
+                </div>
+                <button type="button" onclick="switchRole('customer')"
+                    class="self-start sm:self-center inline-flex items-center gap-2 px-5 py-3 rounded-full bg-wood-900 hover:bg-wood-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                    <i data-lucide="store" class="w-4 h-4"></i>
+                    Kembali ke Toko Customer
+                </button>
+            </div>
+
+            <!-- Admin Sub-Navigation Tabs -->
+            <div class="bg-white rounded-2xl p-2 border border-cream-200 shadow-sm flex items-center gap-2 overflow-x-auto"
+                id="owner-tabs">
+                <button type="button" data-owner-tab="beranda" onclick="showOwnerTab('beranda')"
+                    class="owner-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-wood-900 text-white shadow-sm">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    Beranda Admin
+                </button>
+                <button type="button" data-owner-tab="visi-misi" onclick="showOwnerTab('visi-misi')"
+                    class="owner-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-wood-800 hover:bg-cream-100">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                    Visi &amp; Misi
+                </button>
+                <button type="button" data-owner-tab="pendapatan" onclick="showOwnerTab('pendapatan')"
+                    class="owner-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-wood-800 hover:bg-cream-100">
+                    <i data-lucide="wallet" class="w-4 h-4"></i>
+                    Total Pendapatan
+                </button>
+                <button type="button" data-owner-tab="pesanan" onclick="showOwnerTab('pesanan')"
+                    class="owner-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-wood-800 hover:bg-cream-100">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    Manajemen Pesanan
+                </button>
+                <button type="button" data-owner-tab="katalog" onclick="showOwnerTab('katalog')"
+                    class="owner-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-wood-800 hover:bg-cream-100">
+                    <i data-lucide="package" class="w-4 h-4"></i>
+                    Manajemen Katalog
+                </button>
+            </div>
+
+            <!-- TAB 1: BERANDA ADMIN -->
+            <section id="owner-tab-beranda" class="owner-tab-panel space-y-6 animate-fade-in">
+                <!-- Welcome Dark Banner -->
+                <div
+                    class="rounded-3xl bg-wood-900 text-cream-50 p-6 sm:p-8 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="space-y-2 max-w-2xl">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-cream-200/80">Selamat Datang
+                            Kembali</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white flex items-center gap-2.5">
+                            <span>Halo, Admin Sukma Art Shop</span>
+                            <span aria-hidden="true">&#128075;</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-cream-200/85 leading-relaxed">
+                            Pantau performa toko, lihat laporan pendapatan, kelola pesanan masuk, serta atur katalog
+                            Kerajinan Rotan, Aluminium, dan Kayu Jati dari satu tempat.
+                        </p>
+                    </div>
+                    <button type="button" onclick="toggleStoreStatus()" id="owner-store-toggle"
+                        class="self-start lg:self-center inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold text-white transition shrink-0">
+                        <span id="owner-store-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        <span id="owner-store-label">Status Toko: Online &amp; Menerima Pesanan</span>
+                    </button>
+                </div>
+
+                <!-- 3 Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <button type="button" onclick="showOwnerTab('pesanan')"
+                        class="text-left bg-white hover:border-terracotta-500/50 rounded-3xl p-6 border border-cream-200 shadow-sm transition group">
+                        <div class="flex items-start justify-between gap-3">
+                            <p class="text-sm font-medium text-wood-800/75">Pesanan Baru (Pending)</p>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="bell" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                        <p id="owner-stat-pending" class="font-serif text-4xl font-bold text-wood-900 mt-4">0</p>
+                        <p class="text-xs text-wood-800/60 mt-2">Perlu segera diproses</p>
+                    </button>
+
+                    <button type="button" onclick="showOwnerTab('katalog')"
+                        class="text-left bg-white hover:border-terracotta-500/50 rounded-3xl p-6 border border-cream-200 shadow-sm transition group">
+                        <div class="flex items-start justify-between gap-3">
+                            <p class="text-sm font-medium text-wood-800/75">Total Produk Aktif</p>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-cream-100 text-wood-800 flex items-center justify-center shrink-0">
+                                <i data-lucide="package" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                        <p id="owner-stat-products" class="font-serif text-4xl font-bold text-wood-900 mt-4">16</p>
+                        <p id="owner-stat-categories" class="text-xs text-wood-800/60 mt-2">Dalam 3 kategori utama</p>
+                    </button>
+
+                    <button type="button" onclick="toggleStoreStatus()"
+                        class="text-left bg-white hover:border-terracotta-500/50 rounded-3xl p-6 border border-cream-200 shadow-sm transition group">
+                        <div class="flex items-start justify-between gap-3">
+                            <p class="text-sm font-medium text-wood-800/75">Status Toko</p>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="store" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                        <p id="owner-stat-store" class="font-serif text-4xl font-bold text-wood-900 mt-4">Aktif</p>
+                        <p class="text-xs text-wood-800/60 mt-2">QRIS, VA, BRI, BCA &amp; COD siap</p>
+                    </button>
+                </div>
+
+                <!-- Pintasan Menu Manajemen -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-cream-200 shadow-sm space-y-5">
+                    <h3 class="font-serif text-2xl font-bold text-wood-900">Pintasan Menu Manajemen</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <button type="button" onclick="showOwnerTab('visi-misi')"
+                            class="text-left rounded-2xl p-5 border border-cream-200 hover:border-terracotta-500 hover:bg-cream-50/60 transition space-y-3">
+                            <span
+                                class="w-10 h-10 rounded-xl bg-cream-100 text-sage-700 flex items-center justify-center">
+                                <i data-lucide="compass" class="w-5 h-5"></i>
+                            </span>
+                            <div>
+                                <p class="font-serif text-base font-bold text-wood-900">Visi &amp; Misi &rarr;</p>
+                                <p class="text-xs text-wood-800/65 mt-0.5">Pedoman internal perusahaan</p>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="showOwnerTab('pendapatan')"
+                            class="text-left rounded-2xl p-5 border border-cream-200 hover:border-terracotta-500 hover:bg-cream-50/60 transition space-y-3">
+                            <span
+                                class="w-10 h-10 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center">
+                                <i data-lucide="wallet" class="w-5 h-5"></i>
+                            </span>
+                            <div>
+                                <p class="font-serif text-base font-bold text-wood-900">Total Pendapatan &rarr;</p>
+                                <p class="text-xs text-wood-800/65 mt-0.5">Laporan omzet &amp; transaksi</p>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="showOwnerTab('pesanan')"
+                            class="text-left rounded-2xl p-5 border border-cream-200 hover:border-terracotta-500 hover:bg-cream-50/60 transition space-y-3">
+                            <span
+                                class="w-10 h-10 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center">
+                                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            </span>
+                            <div>
+                                <p class="font-serif text-base font-bold text-wood-900">Manajemen Pesanan &rarr;</p>
+                                <p class="text-xs text-wood-800/65 mt-0.5">Proses &amp; ubah status order</p>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="showOwnerTab('katalog')"
+                            class="text-left rounded-2xl p-5 border border-cream-200 hover:border-terracotta-500 hover:bg-cream-50/60 transition space-y-3">
+                            <span
+                                class="w-10 h-10 rounded-xl bg-cream-100 text-wood-800 flex items-center justify-center">
+                                <i data-lucide="package" class="w-5 h-5"></i>
+                            </span>
+                            <div>
+                                <p class="font-serif text-base font-bold text-wood-900">Manajemen Katalog &rarr;</p>
+                                <p class="text-xs text-wood-800/65 mt-0.5">Tambah, edit &amp; hapus produk</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: VISI & MISI -->
+            <section id="owner-tab-visi-misi" class="owner-tab-panel hidden space-y-6 animate-fade-in">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-sm space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Pedoman
+                            Internal</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-wood-900 mt-1">Visi &amp; Misi Sukma
+                            Art Shop</h2>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="rounded-2xl bg-cream-50 border border-cream-200 p-6 space-y-2">
+                            <p class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Visi</p>
+                            <h3 class="font-serif text-xl font-bold text-wood-900">Kriya Lokal Berdaya Saing Global</h3>
+                            <p class="text-sm text-wood-800/80 leading-relaxed">
+                                Menjadi rujukan e-commerce kerajinan rotan, aluminium, dan kayu jati asli Bali yang
+                                menyatukan estetika tradisional dengan kebutuhan hunian dan hospitality modern.
+                            </p>
+                        </div>
+                        <div class="rounded-2xl bg-sage-50/70 border border-sage-100 p-6 space-y-2">
+                            <p class="text-xs font-bold uppercase tracking-wider text-sage-700">Misi</p>
+                            <ul class="text-sm text-wood-800/85 space-y-2 list-disc pl-5 leading-relaxed">
+                                <li>Menjaga standar kualitas finishing dan ketahanan material di seluruh lini produk.
+                                </li>
+                                <li>Mendukung kesejahteraan pengrajin mitra melalui prinsip perdagangan yang adil.</li>
+                                <li>Memanfaatkan bahan baku berkelanjutan dan kemasan aman hingga ke tangan pembeli.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: TOTAL PENDAPATAN -->
+            <section id="owner-tab-pendapatan" class="owner-tab-panel hidden space-y-6 animate-fade-in">
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm">
+                        <p class="text-xs text-wood-800/70">Total Pendapatan</p>
+                        <p id="owner-stat-revenue" class="font-serif text-3xl font-bold text-sage-700 mt-1">Rp 0</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm">
+                        <p class="text-xs text-wood-800/70">Total Pesanan</p>
+                        <p id="owner-stat-orders" class="font-serif text-3xl font-bold text-wood-900 mt-1">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-cream-200 shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-cream-200">
+                        <h3 class="font-serif text-xl font-bold text-wood-900">Ringkasan Transaksi per Metode Pembayaran
+                        </h3>
+                    </div>
+                    <div id="owner-payment-breakdown" class="p-6 grid sm:grid-cols-2 lg:grid-cols-5 gap-4 text-sm">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: MANAJEMEN PESANAN -->
+            <section id="owner-tab-pesanan" class="owner-tab-panel hidden space-y-6 animate-fade-in">
+                <div class="bg-white rounded-3xl border border-cream-200 shadow-sm overflow-hidden">
+                    <div
+                        class="p-6 border-b border-cream-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h2 class="font-serif text-xl font-bold text-wood-900">Daftar Pesanan Masuk</h2>
+                        <span class="text-xs text-wood-800/70">Ubah status pesanan untuk memperbarui laporan &amp; badge
+                            pending</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-cream-50 text-xs uppercase text-wood-800/70">
+                                <tr>
+                                    <th class="px-6 py-3.5">Nama Produk</th>
+                                    <th class="px-6 py-3.5">Pelanggan</th>
+                                    <th class="px-6 py-3.5">Pembayaran</th>
+                                    <th class="px-6 py-3.5">Total</th>
+                                    <th class="px-6 py-3.5">Status</th>
+                                    <th class="px-6 py-3.5">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="owner-orders-body" class="divide-y divide-cream-200">
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: MANAJEMEN KATALOG -->
+            <section id="owner-tab-katalog" class="owner-tab-panel hidden space-y-6 animate-fade-in">
+                <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h2 id="owner-product-form-title" class="font-serif text-xl font-bold text-wood-900">Tambah
+                            Produk Baru</h2>
+                        <button type="button" id="owner-cancel-edit-btn" onclick="resetOwnerProductForm()"
+                            class="hidden text-xs font-semibold text-terracotta-600 hover:underline">
+                            Batal Edit
+                        </button>
+                    </div>
+                    <form onsubmit="saveOwnerProduct(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <input type="hidden" id="owner-prod-id">
+                        <input type="text" id="owner-prod-name" required placeholder="Nama produk"
+                            class="px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40">
+                        <select id="owner-prod-category"
+                            class="px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40">
+                            <option value="Kerajinan Rotan">Kerajinan Rotan</option>
+                            <option value="Aluminium">Aluminium</option>
+                            <option value="Kerajinan Kayu Jati">Kerajinan Kayu Jati</option>
+                        </select>
+                        <input type="number" id="owner-prod-price" required min="1000" step="1000"
+                            placeholder="Harga (Rp)"
+                            class="px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40">
+                        <button type="submit" id="owner-prod-submit-btn"
+                            class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold transition">
+                            + Simpan Produk
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-cream-200 shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-cream-200 flex items-center justify-between">
+                        <h3 class="font-serif text-xl font-bold text-wood-900">Daftar Katalog Produk</h3>
+                        <span id="owner-catalog-count" class="text-xs text-wood-800/70">16 Produk</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-cream-50 text-xs uppercase text-wood-800/70">
+                                <tr>
+                                    <th class="px-6 py-3.5">Produk</th>
+                                    <th class="px-6 py-3.5">Kategori</th>
+                                    <th class="px-6 py-3.5">Harga</th>
+                                    <th class="px-6 py-3.5">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="owner-products-body" class="divide-y divide-cream-200">
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-wood-900 text-cream-100 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+                <div class="space-y-2">
+                    <h3 class="font-serif text-xl font-bold text-white">Sukma Art Shop</h3>
+                    <p class="text-xs text-cream-200/80 leading-relaxed">
+                        E-commerce kerajinan rotan, aluminium, dan kayu jati asli Bali. Merawat warisan kriya untuk
+                        ruang modern.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2">Navigasi</h4>
+                    <ul class="space-y-1.5 text-xs text-cream-200/80">
+                        <li><button onclick="showPage('beranda')" class="hover:text-white">Beranda</button></li>
+                        <li><button onclick="showPage('katalog')" class="hover:text-white">Katalog Produk</button></li>
+                        <li><button onclick="showPage('tentang')" class="hover:text-white">Tentang Kami &amp; Visi
+                                Misi</button></li>
+                        <li><button onclick="showPage('kontak')" class="hover:text-white">Kontak Kami</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2">Kategori</h4>
+                    <ul class="space-y-1.5 text-xs text-cream-200/80">
+                        <li><button onclick="jumpToCategory('Kerajinan Rotan')" class="hover:text-white">Kerajinan
+                                Rotan</button></li>
+                        <li><button onclick="jumpToCategory('Aluminium')" class="hover:text-white">Aluminium</button>
+                        </li>
+                        <li><button onclick="jumpToCategory('Kerajinan Kayu Jati')" class="hover:text-white">Kerajinan
+                                Kayu Jati</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2">Kontak</h4>
+                    <p class="text-xs text-cream-200/80">Jl. Raya Basangkasa No. 101X, Seminyak, Kec. Kuta, Kab. Badung,
+                        Bali 80361</p>
+                    <p class="text-xs text-cream-200/80 mt-1">WA: +62 878-4297-1732</p>
+                </div>
+            </div>
+            <div class="border-t border-cream-200/20 mt-8 pt-6 text-center text-xs text-cream-200/60">
+                &copy; 2026 Sukma Art Shop. Seluruh hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal"
+        class="hidden fixed inset-0 z-50 bg-wood-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
+            <div id="product-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="info-modal"
+        class="hidden fixed inset-0 z-50 bg-wood-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="info-modal-title" class="font-serif text-xl font-bold text-wood-900"></h3>
+                <button onclick="closeInfoModal()" class="p-1.5 rounded-full hover:bg-cream-100"><i data-lucide="x"
+                        class="w-5 h-5"></i></button>
+            </div>
+            <p id="info-modal-body" class="text-sm text-wood-800/80 leading-relaxed"></p>
+            <button onclick="closeInfoModal()"
+                class="w-full py-2.5 rounded-full bg-terracotta-500 text-white text-sm font-semibold hover:bg-terracotta-600 transition">Mengerti</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        class="hidden fixed bottom-6 right-6 z-50 bg-wood-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 animate-fade-in">
+        <i data-lucide="check-circle" class="w-4 h-4 text-sage-100"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- Floating Chat Widget -->
+    <a href="https://wa.me/6287842971732" target="_blank" rel="noopener noreferrer" aria-label="Chat Sukma Art Shop"
+        class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white shadow-xl flex items-center justify-center transition">
+        <i data-lucide="message-square" class="w-5 h-5"></i>
+    </a>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
