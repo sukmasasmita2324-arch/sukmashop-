@@ -20,9 +20,18 @@
     "Kerajinan Kayu Jati"
   ],
   "shippingMethods": [
-    { "name": "JNE", "cost": 18000 },
-    { "name": "J&T Express", "cost": 16000 },
-    { "name": "Ambil di Galeri", "cost": 0 }
+    {
+      "name": "JNE",
+      "cost": 18000
+    },
+    {
+      "name": "J&T Express",
+      "cost": 16000
+    },
+    {
+      "name": "Ambil di Galeri",
+      "cost": 0
+    }
   ],
   "paymentMethods": [
     "QRIS",
@@ -55,7 +64,7 @@
       "name": "Bathroom Laundry Basket",
       "category": "Kerajinan Rotan",
       "price": 500000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/Bathroom Laundry Basket.jpg",
+      "img": "Bathroom Laundry Basket.jpg",
       "desc": "Keranjang laundry rotan alami anyaman tangan yang kokoh dan rapi dipadukan dengan tutup berpegangan. Cocok untuk pakaian kotor, handuk bersih, hingga selimut—pas banget untuk rumah, kos, maupun villa."
     },
     {
@@ -63,7 +72,7 @@
       "name": "Round Rattan Crossbody Bag",
       "category": "Kerajinan Rotan",
       "price": 450000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/f36b20b9c6bb0caa124c35f6ba87352f.jpg",
+      "img": "f36b20b9c6bb0caa124c35f6ba87352f.jpg",
       "desc": "Tas rotan bulat dengan motif anyaman kerawang melingkar dan kancing pita rotan yang manis."
     },
     {
@@ -71,7 +80,7 @@
       "name": "Round Rattan Bag – Classic Woven",
       "category": "Kerajinan Rotan",
       "price": 350000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/tasrotan.jpg",
+      "img": "tasrotan.jpg",
       "desc": "Tas rotan bulat beranyaman penuh yang rapat dan rapi dengan pengait kancing kulit cokelat. Desainnya simpel dan klasik."
     },
     {
@@ -79,7 +88,7 @@
       "name": "Rattan Coaster",
       "category": "Kerajinan Rotan",
       "price": 95000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/coastr.jpg",
+      "img": "coastr.jpg",
       "desc": "Set tatakan gelas rotan anyaman tangan lengkap dengan wadah penyimpanan yang rapi. Tahan panas dan estetik untuk melindungi meja makan, kafe, maupun villa Anda."
     },
     {
@@ -87,7 +96,7 @@
       "name": "Woven Lidded Basket",
       "category": "Kerajinan Rotan",
       "price": 350000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/KENDI.jpg",
+      "img": "KENDI.jpg",
       "desc": "Wadah penyimpanan anyaman tangan bertutup dengan motif hitam putih yang modern dan estetik. Cocok untuk menyimpan perhiasan, aksesoris, atau pernak-pernik kecil agar meja tetap rapi."
     },
     {
@@ -95,7 +104,7 @@
       "name": "Round Rattan Serving Tray Set",
       "category": "Kerajinan Rotan",
       "price": 550000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/tray.jpg",
+      "img": "tray.jpg",
       "desc": "Set nampan rotan bulat anyaman tangan dengan pegangan samping yang kokoh. Praktis dan estetik untuk menyajikan makanan, minuman, atau dekorasi meja."
     },
     {
@@ -103,7 +112,7 @@
       "name": "Set Bokoran Aluminium Ukir Bali",
       "category": "Aluminium",
       "price": 300000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/box.jpg",
+      "img": "box.jpg",
       "desc": "Set bokoran aluminium bermotif ukir khas Bali, ringan, anti karat, dan elegan."
     },
     {
@@ -111,7 +120,7 @@
       "name": "Classic Aluminum Ashtray",
       "category": "Aluminium",
       "price": 150000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/asbak.jpg",
+      "img": "asbak.jpg",
       "desc": "Asbak aluminium dengan tutup motif jaring timbul untuk meja teras atau ruang tamu."
     },
     {
@@ -119,7 +128,7 @@
       "name": "Tissue Box",
       "category": "Aluminium",
       "price": 300000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/tisau.jpg",
+      "img": "tisau.jpg",
       "desc": "Kotak tisu warna perak dengan ukiran motif timbul dan kaki penyangga yang mewah. Cocok untuk mempercantik meja ruang tamu, meja makan, maupun villa."
     },
     {
@@ -127,7 +136,7 @@
       "name": "Carved Aluminum Mirror",
       "category": "Aluminium",
       "price": 400000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/cermin.jpg",
+      "img": "cermin.jpg",
       "desc": "Cermin dinding dengan bingkai aluminium berukir motif klasik yang mewah dan elegan."
     },
     {
@@ -135,7 +144,7 @@
       "name": "Silver Tin Scented Candle",
       "category": "Aluminium",
       "price": 115000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/LILIN.jpg",
+      "img": "LILIN.jpg",
       "desc": "Lilin aromaterapi dalam wadah kotak logam berukir motif timbul warna perak yang elegan. Dilengkapi tutup sehingga praktis dibawa dan cocok dijadikan dekorasi maupun suvenir."
     },
     {
@@ -143,7 +152,7 @@
       "name": "Wooden Tray Set",
       "category": "Kerajinan Kayu Jati",
       "price": 400000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/traykayu.jpg",
+      "img": "traykayu.jpg",
       "desc": "Nampan saji kayu jati food-grade dengan serat alami yang eksotis."
     },
     {
@@ -151,7 +160,7 @@
       "name": "Wood Spatula",
       "category": "Kerajinan Kayu Jati",
       "price": 50000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/spatula.jpg",
+      "img": "spatula.jpg",
       "desc": "Spatula kayu dengan serat yang cantik dan permukaan halus. Aman untuk wajan antilengket, tahan panas, dan bikin tampilan dapur jadi lebih estetik."
     },
     {
@@ -159,7 +168,7 @@
       "name": "Round Wooden Plate",
       "category": "Kerajinan Kayu Jati",
       "price": 140000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/piring.jpg",
+      "img": "piring.jpg",
       "desc": "Piring saji dari kayu jati tua pilihan, kuat dan tahan lama."
     },
     {
@@ -167,7 +176,7 @@
       "name": "Wooden Spoon & Fork Set",
       "category": "Kerajinan Kayu Jati",
       "price": 40000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/setsendok.jpg",
+      "img": "setsendok.jpg",
       "desc": "Set sendok dan garpu kayu alami dengan finishing cokelat tua yang halus dan estetik."
     },
     {
@@ -175,7 +184,7 @@
       "name": "Wooden Coaster",
       "category": "Kerajinan Kayu Jati",
       "price": 55000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/COASTERKAYU.jpg",
+      "img": "COASTERKAYU.jpg",
       "desc": "Tatakan gelas bulat kayu jati untuk melindungi permukaan meja dari panas dan noda, cocok untuk rumah, kafe, maupun villa."
     },
     {
@@ -183,7 +192,7 @@
       "name": "Wooden Bowl",
       "category": "Kerajinan Kayu Jati",
       "price": 150000,
-      "img": "c:/Users/Hype AMD/Pictures/Saved Pictures/MANGKUK.jpg",
+      "img": "MANGKUK.jpg",
       "desc": "Mangkuk kayu jati serbaguna untuk salad, buah, maupun dekorasi meja makan."
     }
   ],
@@ -200,8 +209,16 @@
       "total": 380000,
       "status": "Dikirim",
       "items": [
-        { "name": "Keranjang Laundry Rotan Tutup", "qty": 1, "price": 245000 },
-        { "name": "Tray Saji Rotan Bulat", "qty": 1, "price": 135000 }
+        {
+          "name": "Keranjang Laundry Rotan Tutup",
+          "qty": 1,
+          "price": 245000
+        },
+        {
+          "name": "Tray Saji Rotan Bulat",
+          "qty": 1,
+          "price": 135000
+        }
       ]
     }
   ]
